@@ -1,0 +1,6 @@
+@SGTHApi_HostAddress = http://localhost:5110
+
+GET {{SGTHApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
