@@ -10,7 +10,7 @@ builder.Services.AddOpenApi();
 // CORS
 builder.Services.AddCors(options =>
 {
-    options.AddDefaultPolicy(policy =>
+    options.AddPolicy("PermitirTodo", policy =>
     {
         policy.AllowAnyOrigin()
               .AllowAnyMethod()
@@ -18,9 +18,9 @@ builder.Services.AddCors(options =>
     });
 });
 
-
-
 var app = builder.Build();
+app.UseCors("PermitirTodo"); // Debe ir antes de los endpoints
+
 
 
 // OPENAPI + SCALAR
